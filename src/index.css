@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FFFFFF;
+  --color-alabaster: #F6F8FB;
+  --color-ice: #EEF2F7;
+  --color-hairline: #E4EAF2;
+  --color-ink: #0F1F3A;
+  --color-royal: #1A3A6B;
+  --color-gold: #C57B27;
+  --color-slate: #526075;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #FFFFFF;
+  --bg-alabaster: #F6F8FB;
+  --bg-hairline: #E4EAF2;
+  --text-ink: #0F1F3A;
+  --accent-royal: #1A3A6B;
+  --accent-gold: #C57B27;
+  --text-slate: #526075;
+}
+
+html {
+  background-color: #FFFFFF;
+  color: #0F1F3A;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #0F1F3A;
+  overflow-x: hidden;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-editorial {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.label-editorial {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Zero-cost ambient light warmth */
+.film-grain {
+  background: radial-gradient(ellipse at 50% 0%, rgba(184, 147, 74, 0.05), transparent 65%);
+  pointer-events: none;
+}
+
+/* Subtle architectural blueprint grid for bright empty hero canvas */
+.light-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 31, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 31, 58, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Pure GPU marquee animation */
+@keyframes smMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: smMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Rolling nav link text hover */
+.rolling-link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.rolling-link-inner {
+  display: block;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rolling-link:hover .rolling-link-inner {
+  transform: translateY(-100%);
+}
+.rolling-link-clone {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+}
+
+/* Underline draw */
+.gold-underline {
+  position: relative;
+}
+.gold-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: #B8934A;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gold-underline:hover::after,
+.gold-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Split line clip */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Hollow serif marquee stroke */
+.marquee-hollow {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(15, 31, 58, 0.2);
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Content visibility hint for off-screen sections */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 600px;
+}
+
+/* Accessibility focus */
+:focus-visible {
+  outline: 2px solid #B8934A;
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Simone Morais | Corretora de Imóveis",
+  "description": "Simone Morais Imóveis. Seu próximo imóvel começa aqui. Compra, venda e locação. CRECI 11391-F.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
